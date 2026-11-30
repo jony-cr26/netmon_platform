@@ -1,0 +1,18 @@
+==============================================================================
+ESCENARIO 1 - Conexiones simultáneas (10 clientes)
+Fecha: 2026-11-29 21:53:36
+==============================================================================
+  cliente  0 puerto_local=56970 ok=15 fallas=0 conexión_servidor=['2'] atendido_por=['A-conn-2'] 
+  cliente  1 puerto_local=56980 ok=15 fallas=0 conexión_servidor=['4'] atendido_por=['A-conn-4'] 
+  cliente  2 puerto_local=57062 ok=15 fallas=0 conexión_servidor=['11'] atendido_por=['A-conn-11'] 
+  cliente  3 puerto_local=57028 ok=15 fallas=0 conexión_servidor=['8'] atendido_por=['A-conn-8'] 
+  cliente  4 puerto_local=57040 ok=15 fallas=0 conexión_servidor=['9'] atendido_por=['A-conn-9'] 
+  cliente  5 puerto_local=56994 ok=15 fallas=0 conexión_servidor=['5'] atendido_por=['A-conn-5'] 
+  cliente  6 puerto_local=56974 ok=15 fallas=0 conexión_servidor=['3'] atendido_por=['A-conn-3'] 
+  cliente  7 puerto_local=57008 ok=15 fallas=0 conexión_servidor=['6'] atendido_por=['A-conn-6'] 
+  cliente  8 puerto_local=57014 ok=15 fallas=0 conexión_servidor=['7'] atendido_por=['A-conn-7'] 
+  cliente  9 puerto_local=57050 ok=15 fallas=0 conexión_servidor=['10'] atendido_por=['A-conn-10'] 
+  [OK]    150/150 solicitudes con 200 OK
+  [OK]    10 conexiones distintas atendidas simultáneamente
+  tiempo total=0.032s  latencia media=1.59ms p95=4.37ms
+RESULTADO: APROBADO

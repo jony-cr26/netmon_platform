@@ -1,0 +1,56 @@
+==============================================================================
+ESCENARIO 6 - Transferencia de reportes por FTP con verificación
+Fecha: 2026-11-29 21:53:50
+==============================================================================
+  POST /api/reports/generate -> HTTP 201 {"filename": "summary_20261129-215350.txt", "size": 3454, "sha256": "d53d44ae962f767a4c0960dc218284f8f1a203113f11569255afba99e8745b08", "ftp_status": "stored", "smtp": "sent", "incident": "INC-000012"}
+  [OK]    reporte generado y almacenado (STOR) en FTP
+  [OK]    el archivo aparece en el listado NLST del servidor FTP
+  [OK]    RETR directo: SHA-256 descargado = original
+            d53d44ae962f767a4c0960dc218284f8f1a203113f11569255afba99e8745b08
+            d53d44ae962f767a4c0960dc218284f8f1a203113f11569255afba99e8745b08
+  [OK]    STOR de archivo de configuración config_test_1796010831.json (151 bytes) y verificación byte a byte
+
+  Diálogo FTP (canal de control):
+    S< 220 NetMon Lab FTP listo
+    C> USER redes
+    S< 331 Usuario OK, se requiere contraseña
+    C> PASS ********
+    S< 230 Sesión iniciada
+    C> CWD /reports
+    S< 250 Directorio cambiado a /reports
+    C> TYPE A
+    S< 200 Tipo establecido a A
+    C> PASV
+    S< 227 Entering Passive Mode (127,0,0,1,117,48)
+    C> NLST
+    S< 150 Abriendo canal de datos para Nombres
+    S< 226 Transferencia completa (424 bytes)
+    C> TYPE I
+    S< 200 Tipo establecido a I
+    C> PASV
+    S< 227 Entering Passive Mode (127,0,0,1,117,49)
+    C> RETR summary_20261129-215350.txt
+    S< 150 Abriendo canal de datos para summary_20261129-215350.txt
+    S< 226 Transferencia completa (3454 bytes)
+    C> TYPE I
+    S< 200 Tipo establecido a I
+    C> PASV
+    S< 227 Entering Passive Mode (127,0,0,1,117,50)
+    C> STOR config_test_1796010831.json
+    S< 150 Listo para recibir config_test_1796010831.json
+    S< 226 Archivo recibido (151 bytes)
+    C> TYPE I
+    S< 200 Tipo establecido a I
+    C> PASV
+    S< 227 Entering Passive Mode (127,0,0,1,117,50)
+    C> RETR config_test_1796010831.json
+    S< 150 Abriendo canal de datos para config_test_1796010831.json
+    S< 226 Transferencia completa (151 bytes)
+    C> SIZE config_test_1796010831.json
+    S< 213 151
+    C> DELE config_test_1796010831.json
+    S< 250 Eliminado
+    C> QUIT
+  [OK]    GET /api/reports/<archivo> (plataforma descarga por FTP): SHA-256 coincide
+  [OK]    reporte inexistente -> HTTP 404 (FTP 550)
+RESULTADO: APROBADO

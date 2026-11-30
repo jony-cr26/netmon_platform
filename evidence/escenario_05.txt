@@ -1,0 +1,38 @@
+==============================================================================
+ESCENARIO 5 - Notificaciones SMTP ante incidentes
+Fecha: 2026-11-29 21:53:50
+==============================================================================
+  [OK]    INC-000002 (DEVICE_DOWN test-dev-3.escom.lab): smtp=sent ftp=stored reporte=INC-000002_test-dev-3_DEVICE_DOWN_20261129-215340.txt
+  [OK]    INC-000003 (DEVICE_DOWN test-dev-5.escom.lab): smtp=sent ftp=stored reporte=INC-000003_test-dev-5_DEVICE_DOWN_20261129-215340.txt
+  [OK]    INC-000004 (DEVICE_DOWN test-dev-1.escom.lab): smtp=sent ftp=stored reporte=INC-000004_test-dev-1_DEVICE_DOWN_20261129-215340.txt
+  [OK]    INC-000005 (DEVICE_DOWN test-dev-2.escom.lab): smtp=sent ftp=stored reporte=INC-000005_test-dev-2_DEVICE_DOWN_20261129-215343.txt
+  [OK]    INC-000006 (DEVICE_DOWN test-dev-4.escom.lab): smtp=sent ftp=stored reporte=INC-000006_test-dev-4_DEVICE_DOWN_20261129-215343.txt
+
+  Diálogo SMTP capturado del incidente INC-000002:
+    send: 'ehlo netmon\r\n'
+    reply: b'250-lab-smtp.escom.lab hola netmon\r\n'
+    reply: b'250-SIZE 10485760\r\n'
+    reply: b'250-8BITMIME\r\n'
+    reply: b'250-AUTH PLAIN LOGIN\r\n'
+    reply: b'250 HELP\r\n'
+    reply: retcode (250); Msg: b'lab-smtp.escom.lab hola netmon\nSIZE 10485760\n8BITMIME\nAUTH PLAIN LOGIN\nHELP'
+    send: 'mail from:<netmon@escom.lab> size=1063\r\n'
+    reply: b'250 OK remitente <netmon@escom.lab>\r\n'
+    reply: retcode (250); Msg: b'OK remitente <netmon@escom.lab>'
+    send: 'rcpt to:<admin@escom.lab>\r\n'
+    reply: b'250 OK destinatario\r\n'
+    reply: retcode (250); Msg: b'OK destinatario'
+    send: 'data\r\n'
+    reply: b'354 Escriba el mensaje; termine con <CRLF>.<CRLF>\r\n'
+    reply: retcode (354); Msg: b'Escriba el mensaje; termine con <CRLF>.<CRLF>'
+    data: (354, b'Escriba el mensaje; termine con <CRLF>.<CRLF>')
+    send: b'From: netmon@escom.lab\r\nTo: admin@escom.lab\r\nSubject: [NetMon][CRITICAL] DEVICE_DOWN - test-dev-3.escom.lab (127.0.0.1)\r\nDate: Sun, 29 N
+    reply: b'250 OK mensaje encolado como 20261129215340-0002\r\n'
+    reply: retcode (250); Msg: b'OK mensaje encolado como 20261129215340-0002'
+    data: (250, b'OK mensaje encolado como 20261129215340-0002')
+    send: 'quit\r\n'
+    reply: b'221 Adi\xc3\xb3s\r\n'
+    reply: retcode (221); Msg: b'Adi\xc3\xb3s'
+  [OK]    los 5 correos están en el buzón del servidor SMTP (/home/claude/netmon_platform/lab_services/mailbox)
+  Correos enviados por la plataforma: 5, fallidos: 0
+RESULTADO: APROBADO

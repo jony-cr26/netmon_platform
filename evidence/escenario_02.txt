@@ -1,0 +1,35 @@
+==============================================================================
+ESCENARIO 2 - 25 solicitudes en una misma conexión
+Fecha: 2026-11-29 21:53:36
+==============================================================================
+  #01 GET    -> HTTP 200  conn=12 seq=1  0.30 ms
+  #02 GET    -> HTTP 200  conn=12 seq=2  0.21 ms
+  #03 GET    -> HTTP 200  conn=12 seq=3  0.32 ms
+  #04 GET    -> HTTP 200  conn=12 seq=4  0.11 ms
+  #05 GET    -> HTTP 200  conn=12 seq=5  0.30 ms
+  #06 GET    -> HTTP 200  conn=12 seq=6  0.13 ms
+  #07 GET    -> HTTP 200  conn=12 seq=7  0.12 ms
+  #08 GET    -> HTTP 200  conn=12 seq=8  0.23 ms
+  #09 GET    -> HTTP 200  conn=12 seq=9  0.08 ms
+  #10 GET    -> HTTP 200  conn=12 seq=10  0.23 ms
+  #11 POST   -> HTTP 201  conn=12 seq=11  0.15 ms
+  #12 HEAD   -> HTTP 200  conn=12 seq=12  0.19 ms
+  #13 PUT    -> HTTP 405  conn=12 seq=13  0.10 ms
+  #14 GET    -> HTTP 404  conn=12 seq=14  0.09 ms
+  #15 GET    -> HTTP 200  conn=12 seq=15  0.27 ms
+  #16 GET    -> HTTP 200  conn=12 seq=16  0.08 ms
+  #17 GET    -> HTTP 200  conn=12 seq=17  0.12 ms
+  #18 GET    -> HTTP 200  conn=12 seq=18  0.26 ms
+  #19 GET    -> HTTP 200  conn=12 seq=19  0.12 ms
+  #20 GET    -> HTTP 200  conn=12 seq=20  0.24 ms
+  #21 GET    -> HTTP 200  conn=12 seq=21  0.07 ms
+  #22 GET    -> HTTP 200  conn=12 seq=22  0.11 ms
+  #23 GET    -> HTTP 200  conn=12 seq=23  0.26 ms
+  #24 GET    -> HTTP 200  conn=12 seq=24  0.12 ms
+  #25 GET    -> HTTP 200  conn=12 seq=25  0.27 ms
+  [OK]    todas las respuestas vienen de la misma conexión del servidor {'12'}
+  [OK]    el cliente nunca reconectó (puerto local 57070)
+  [OK]    el servidor numeró las solicitudes 1..25 en la conexión
+  [OK]    códigos esperados: 200, 201 (POST), 405 (PUT), 404 (recurso inexistente)
+  total=0.005s  latencia media=0.18ms  p95=0.30ms
+RESULTADO: APROBADO

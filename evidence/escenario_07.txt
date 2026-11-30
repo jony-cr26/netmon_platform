@@ -1,0 +1,24 @@
+==============================================================================
+ESCENARIO 7 - Resolución DNS (válidas y errores)
+Fecha: 2026-11-29 21:53:51
+==============================================================================
+  [OK]    router-core.escom.lab A    -> HTTP 200 status=OK valores=['127.0.0.1']
+  [OK]    router-core.escom.lab AAAA -> HTTP 200 status=OK valores=['fd00:e5c0::1']
+  [OK]    escom.lab MX   -> HTTP 200 status=OK valores=[{'preference': 10, 'exchange': 'mail.escom.lab'}, {'preference': 20, 'exchange': 'mail2.escom.lab'}]
+  [OK]    srv-files.escom.lab MX   -> HTTP 200 status=OK valores=[{'preference': 5, 'exchange': 'mail.escom.lab'}]
+  [OK]    www.escom.lab A    -> HTTP 200 status=OK valores=['127.0.0.1']
+  [OK]    pc-01.escom.lab AAAA -> HTTP 200 status=NODATA valores=[]
+  [OK]    noexiste.escom.lab A    -> HTTP 404 status=NXDOMAIN valores=[]
+  [OK]    router-core.escom.lab XYZ  -> HTTP 400 status=ERROR valores=None
+  [OK]    (vacío) A    -> HTTP 400 status=400 valores=None
+  dispositivo router-core.escom.lab      -> OK ['127.0.0.1']
+  dispositivo switch-lab1.escom.lab      -> OK ['127.0.0.1']
+  dispositivo srv-files.escom.lab        -> OK ['127.0.0.1']
+  dispositivo pc-01.escom.lab            -> OK ['127.0.0.1']
+  dispositivo pc-02.escom.lab            -> OK ['127.0.0.1']
+  dispositivo test-dev-1.escom.lab       -> NXDOMAIN []
+  dispositivo test-dev-2.escom.lab       -> NXDOMAIN []
+  dispositivo test-dev-3.escom.lab       -> NXDOMAIN []
+  dispositivo test-dev-4.escom.lab       -> NXDOMAIN []
+  dispositivo test-dev-5.escom.lab       -> NXDOMAIN []
+RESULTADO: APROBADO

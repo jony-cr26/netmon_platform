@@ -1,0 +1,10 @@
+{
+  "_comentario": "Dispositivos registrados al iniciar. 'ip': null => se resuelve por DNS (registro A) usando 'name'. En el salón cambie snmp_port a 161 si usa snmpd/Windows SNMP real.",
+  "devices": [
+    {"name": "router-core.escom.lab",  "ip": null, "type": "router",      "snmp_port": 16101, "community": "public", "location": "Rack A"},
+    {"name": "switch-lab1.escom.lab",  "ip": null, "type": "switch",      "snmp_port": 16102, "community": "public", "location": "Lab 1"},
+    {"name": "srv-files.escom.lab",    "ip": null, "type": "server",      "snmp_port": 16103, "community": "public", "location": "Site"},
+    {"name": "pc-01.escom.lab",        "ip": null, "type": "workstation", "snmp_port": 16104, "community": "public", "location": "Lab 1, fila 1"},
+    {"name": "pc-02.escom.lab",        "ip": null, "type": "workstation", "snmp_port": 16105, "community": "public", "location": "Lab 1, fila 1"}
+  ]
+}

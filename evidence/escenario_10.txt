@@ -1,0 +1,32 @@
+==============================================================================
+ESCENARIO 10 - Comparación Modalidad A (hilos) vs Modalidad B (select)
+Fecha: 2026-11-29 21:53:54
+==============================================================================
+
+--- Modalidad A (puerto 8080) ---
+  s1_10x20       {"total_s": 0.173, "requests": 200, "expected": 200, "throughput_rps": 1153.397, "lat_mean_ms": 7.669, "lat_p95_ms": 22.522, "lat_max_ms": 39.889}
+  s2_25seq       {"total_s": 0.017, "lat_mean_ms": 0.68, "lat_p95_ms": 1.636, "lat_max_ms": 1.653}
+  load_50x20     {"total_s": 0.903, "requests": 1000, "expected": 1000, "throughput_rps": 1107.302, "lat_mean_ms": 39.554, "lat_p95_ms": 123.45, "lat_max_ms": 249.882, "server_threads_peak": 65}
+  slow_10x500ms  {"total_s": 0.504, "max_s": 0.502, "min_s": 0.501}
+  [OK]    Modalidad A: todas las solicitudes respondieron 200
+
+--- Modalidad B (puerto 8081) ---
+  s1_10x20       {"total_s": 0.136, "requests": 200, "expected": 200, "throughput_rps": 1470.017, "lat_mean_ms": 5.997, "lat_p95_ms": 11.843, "lat_max_ms": 20.659}
+  s2_25seq       {"total_s": 0.03, "lat_mean_ms": 1.198, "lat_p95_ms": 3.747, "lat_max_ms": 4.054}
+  load_50x20     {"total_s": 0.67, "requests": 1000, "expected": 1000, "throughput_rps": 1492.071, "lat_mean_ms": 31.559, "lat_p95_ms": 62.082, "lat_max_ms": 111.807, "server_threads_peak": 14}
+  slow_10x500ms  {"total_s": 1.003, "max_s": 1.001, "min_s": 0.501}
+  [OK]    Modalidad B: todas las solicitudes respondieron 200
+
+  Información de servidores tras la prueba:
+   {"mode": "A", "model": "blocking sockets + thread per connection", "port": 8080, "active_connections": 1, "busy_requests": 1, "total_connections": 137, "max_clients": 64, "unexpected_disconnects": 3}
+   {"active_connections": 0, "pending_offloaded": 0, "mode": "B", "model": "non-blocking sockets + select() + worker pool", "port": 8081, "workers": 8, "total_connections": 72, "loop_iterations": 227, "offloaded_requests": 10, "unexpected_disconnects": 0}
+
+  RESUMEN                         A (hilos)     B (select)
+  10 clientes: rps                    1153.40      1470.02
+  10 clientes: p95 ms                   22.52        11.84
+  25 seq misma conexión: media ms        0.68         1.20
+  50 clientes: rps                    1107.30      1492.07
+  50 clientes: p95 ms                  123.45        62.08
+  50 clientes: hilos del proceso        65.00        14.00
+  10 lentas de 500 ms: total s           0.50         1.00
+RESULTADO: APROBADO

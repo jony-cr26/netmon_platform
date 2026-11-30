@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NetMon - Panel de administración</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1f2933}
+  header{background:#12355b;color:#fff;padding:14px 24px}
+  header h1{margin:0;font-size:20px} header small{opacity:.8}
+  main{padding:16px 24px;display:grid;gap:16px}
+  section{background:#fff;border-radius:8px;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  h2{font-size:15px;margin:4px 0 10px;color:#12355b}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid #e4e7eb;padding:5px 6px;text-align:left}
+  th{background:#f0f4f8}
+  .UP{color:#0a7d32;font-weight:600}.DOWN{color:#c62828;font-weight:600}
+  .DEGRADED{color:#b26a00;font-weight:600}.UNKNOWN{color:#6b7280}
+  button{background:#12355b;color:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer;margin-right:6px}
+  input,select{padding:5px;margin-right:6px}
+  pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;max-height:260px;overflow:auto;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .kpi{background:#f0f4f8;border-radius:6px;padding:8px}.kpi b{font-size:20px;display:block}
+</style>
+</head>
+<body>
+<header><h1>NetMon &mdash; Plataforma de monitoreo de infraestructura</h1>
+<small id="mode">Servidor HTTP propio sobre sockets</small></header>
+<main>
+<section><h2>Estadísticas</h2><div class="grid" id="kpis"></div></section>
+<section><h2>Estado de dispositivos</h2>
+ <button onclick="monitor()">Solicitar monitoreo (todos)</button>
+ <button onclick="genReport()">Generar reporte de incidentes</button>
+ <table id="devs"><thead><tr><th>Nombre</th><th>IP</th><th>Tipo</th><th>Estado</th><th>RTT ms</th><th>Interfaces</th><th>Último sondeo</th><th>Error</th></tr></thead><tbody></tbody></table>
+</section>
+<section><h2>Historial de incidentes</h2>
+ <table id="incs"><thead><tr><th>Código</th><th>Fecha</th><th>Tipo</th><th>Dispositivo</th><th>IP</th><th>Descripción</th><th>SMTP</th><th>FTP</th><th>Reporte</th></tr></thead><tbody></tbody></table>
+</section>
+<section><h2>Reportes disponibles (servidor FTP)</h2><table id="reps"><tbody></tbody></table></section>
+<section><h2>Consulta DNS</h2>
+ <input id="dname" value="router-core.escom.lab" size="34">
+ <select id="dtype"><option>A</option><option>AAAA</option><option>MX</option><option>CNAME</option><option>TXT</option></select>
+ <button onclick="dns()">Resolver</button><pre id="dout"></pre></section>
+<section><h2>Salida</h2><pre id="out">Listo.</pre></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function j(url,opt){const r=await fetch(url,opt);const t=await r.text();try{return {code:r.status,data:JSON.parse(t)}}catch(e){return {code:r.status,data:t}}}
+async function refresh(){
+  const s=(await j('/api/stats')).data;
+  $('kpis').innerHTML=[['Dispositivos',s.devices_total],['UP',s.devices_up],['DOWN',s.devices_down],['DEGRADED',s.devices_degraded],
+   ['Incidentes',s.incidents_total],['Sondeos',s.polls_total],['Fallidos',s.polls_failed],['RTT prom. ms',s.avg_response_ms],
+   ['HTTP A',s.http_requests.A],['HTTP B',s.http_requests.B],['Hilos',s.servers.threads_alive],['Correos',s.smtp.sent]]
+   .map(([k,v])=>`<div class="kpi">${k}<b>${v??'-'}</b></div>`).join('');
+  const st=(await j('/api/status')).data;
+  $('devs').tBodies[0].innerHTML=st.devices.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.ip)}</td><td>${esc(d.type)}</td>
+   <td class="${d.status}">${d.status}</td><td>${d.response_ms??''}</td><td>${d.interfaces.length}</td><td>${esc(d.last_poll)}</td><td>${esc(d.last_error)}</td></tr>`).join('');
+  const inc=(await j('/api/incidents?limit=30')).data;
+  $('incs').tBodies[0].innerHTML=inc.incidents.reverse().map(i=>`<tr><td>${i.code}</td><td>${esc(i.timestamp)}</td><td>${i.type}</td>
+   <td>${esc(i.device)}</td><td>${esc(i.ip)}</td><td>${esc(i.description)}</td><td>${esc(i.smtp_status)}</td><td>${esc(i.ftp_status)}</td>
+   <td>${i.report_file?`<a href="/api/reports/${i.report_file}" target="_blank">ver</a>`:''}</td></tr>`).join('');
+}
+async function reports(){const r=(await j('/api/reports')).data;
+  $('reps').tBodies[0].innerHTML=(r.ftp_available?r.files:[`FTP no disponible: ${r.ftp_error}`]).map(f=>`<tr><td><a href="/api/reports/${f}" target="_blank">${esc(f)}</a></td></tr>`).join('');}
+async function monitor(){$('out').textContent='Monitoreando...';const r=await j('/api/monitor',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});$('out').textContent=JSON.stringify(r.data,null,2);refresh();}
+async function genReport(){const r=await j('/api/reports/generate',{method:'POST'});$('out').textContent=JSON.stringify(r.data,null,2);reports();refresh();}
+async function dns(){const r=await j(`/api/dns?name=${encodeURIComponent($('dname').value)}&type=${$('dtype').value}`);$('dout').textContent=`HTTP ${r.code}\n`+JSON.stringify(r.data,null,2);}
+$('mode').textContent='Servidor HTTP propio sobre sockets — puerto '+location.port;
+refresh();reports();setInterval(refresh,5000);setInterval(reports,20000);
+</script>
+</body>
+</html>

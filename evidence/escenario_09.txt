@@ -1,0 +1,14 @@
+==============================================================================
+ESCENARIO 9 - Prueba de sincronización (accesos concurrentes)
+Fecha: 2026-11-29 21:53:53
+==============================================================================
+  10 hilos escritores x 20 incidentes + 5 lectores concurrentes en 0.16s
+  [OK]    todas las altas respondieron 201 Created
+  [OK]    incidentes registrados: 200 de 200 (sin pérdidas)
+  [OK]    sin IDs duplicados
+  [OK]    IDs consecutivos sin huecos (13..212)
+  [OK]    cada (hilo, k) aparece exactamente una vez
+  [OK]    estadísticas consistentes: total=212 último_id=212
+  [OK]    63 lecturas concurrentes, 0 vieron un estado intermedio
+  (Ver también tests/sync_demo.py: misma carga SIN Lock pierde incrementos y duplica IDs)
+RESULTADO: APROBADO

@@ -1,0 +1,17 @@
+==============================================================================
+ESCENARIO 4 - Generación concurrente de incidentes (caídas simultáneas)
+Fecha: 2026-11-29 21:53:37
+==============================================================================
+  Último ID de incidente antes de la prueba: 1
+  5 agentes detenidos simultáneamente (kill del proceso)
+  INC-000002 2026-11-29T21:53:40-06:00 test-dev-3.escom.lab   ip=127.0.0.1  El dispositivo no respondió a la consulta SNMP: sin respuesta de 127.0
+  INC-000003 2026-11-29T21:53:40-06:00 test-dev-5.escom.lab   ip=127.0.0.1  El dispositivo no respondió a la consulta SNMP: sin respuesta de 127.0
+  INC-000004 2026-11-29T21:53:40-06:00 test-dev-1.escom.lab   ip=127.0.0.1  El dispositivo no respondió a la consulta SNMP: sin respuesta de 127.0
+  INC-000005 2026-11-29T21:53:43-06:00 test-dev-2.escom.lab   ip=127.0.0.1  El dispositivo no respondió a la consulta SNMP: sin respuesta de 127.0
+  INC-000006 2026-11-29T21:53:43-06:00 test-dev-4.escom.lab   ip=127.0.0.1  El dispositivo no respondió a la consulta SNMP: sin respuesta de 127.0
+  [OK]    5 incidentes DEVICE_DOWN para 5 dispositivos caídos (sin pérdidas)
+  [OK]    exactamente un incidente por dispositivo (sin duplicados pese a 2 sondeos concurrentes c/u)
+  [OK]    IDs de incidente únicos: [2, 3, 4, 5, 6]
+  [OK]    cada incidente identifica nombre e IP
+  [OK]    5 incidentes DEVICE_RECOVERED al reactivar los agentes
+RESULTADO: APROBADO

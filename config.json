@@ -1,0 +1,63 @@
+{
+  "_comentario": "Configuración del Gestor Principal. Cambie las IPs por las de las PCs del laboratorio (ipconfig / ip a).",
+  "platform": {
+    "bind_host": "0.0.0.0",
+    "port_mode_a": 8080,
+    "port_mode_b": 8081,
+    "max_clients_mode_a": 64,
+    "idle_timeout_s": 30,
+    "max_request_bytes": 1048576,
+    "worker_threads_mode_b": 8,
+    "data_dir": "data",
+    "log_dir": "logs"
+  },
+  "monitor": {
+    "interval_s": 30,
+    "periodic_enabled": true,
+    "max_concurrent_polls": 4,
+    "max_concurrent_monitor_requests": 3,
+    "fail_threshold": 1,
+    "thresholds": {
+      "max_response_ms": 800,
+      "max_in_bps": 50000000,
+      "max_out_bps": 50000000,
+      "max_error_delta": 50
+    }
+  },
+  "snmp": {
+    "default_community": "public",
+    "default_port": 161,
+    "timeout_s": 1.5,
+    "retries": 1
+  },
+  "dns": {
+    "servers": [
+      {"host": "127.0.0.1", "port": 5353}
+    ],
+    "timeout_s": 2.0,
+    "retries": 1,
+    "lab_domain": "escom.lab",
+    "cache_enabled": true
+  },
+  "smtp": {
+    "host": "127.0.0.1",
+    "port": 2525,
+    "use_ssl": false,
+    "starttls": false,
+    "username": "",
+    "password": "",
+    "sender": "netmon@escom.lab",
+    "recipients": ["admin@escom.lab"],
+    "timeout_s": 10,
+    "debug_transcript": true
+  },
+  "ftp": {
+    "host": "127.0.0.1",
+    "port": 2121,
+    "user": "redes",
+    "password": "redes2026",
+    "remote_dir": "/reports",
+    "timeout_s": 10,
+    "max_concurrent_transfers": 2
+  }
+}

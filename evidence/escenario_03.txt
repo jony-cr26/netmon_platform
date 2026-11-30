@@ -1,0 +1,19 @@
+==============================================================================
+ESCENARIO 3 - Monitoreo simultáneo de varios dispositivos
+Fecha: 2026-11-29 21:53:36
+==============================================================================
+  Agentes SNMP temporales en 127.0.0.1 puertos [17101, 17102, 17103, 17104, 17105]
+  POST /api/monitor ['test-dev-5', 'test-dev-1', 'test-dev-2'] -> HTTP 200 en 91 ms: [('test-dev-5', 'UP', 1.34), ('test-dev-1', 'UP', 0.6), ('test-dev-2', 'UP', 2.46)]
+  POST /api/monitor ['test-dev-2', 'test-dev-3', 'test-dev-4'] -> HTTP 200 en 92 ms: [('test-dev-2', 'UP', 1.46), ('test-dev-3', 'UP', 1.71), ('test-dev-4', 'UP', 0.52)]
+  POST /api/monitor ['test-dev-1', 'test-dev-2', 'test-dev-3'] -> HTTP 200 en 129 ms: [('test-dev-1', 'UP', 1.9), ('test-dev-2', 'UP', 0.75), ('test-dev-3', 'UP', 0.78)]
+  POST /api/monitor ['test-dev-3', 'test-dev-4', 'test-dev-5'] -> HTTP 200 en 148 ms: [('test-dev-3', 'UP', 4.77), ('test-dev-4', 'UP', 1.28), ('test-dev-5', 'UP', 0.68)]
+  POST /api/monitor ['test-dev-4', 'test-dev-5', 'test-dev-1'] -> HTTP 200 en 152 ms: [('test-dev-4', 'UP', 0.51), ('test-dev-5', 'UP', 2.09), ('test-dev-1', 'UP', 0.74)]
+  [OK]    las 5 solicitudes respondieron 200
+  [OK]    test-dev-1.escom.lab: estado=UP, sondeos registrados=3 (solicitados 3), ifaces=4
+  [OK]    test-dev-2.escom.lab: estado=UP, sondeos registrados=3 (solicitados 3), ifaces=4
+  [OK]    test-dev-3.escom.lab: estado=UP, sondeos registrados=3 (solicitados 3), ifaces=4
+  [OK]    test-dev-4.escom.lab: estado=UP, sondeos registrados=3 (solicitados 3), ifaces=4
+  [OK]    test-dev-5.escom.lab: estado=UP, sondeos registrados=3 (solicitados 3), ifaces=4
+  [OK]    semáforo de sondeos: pico=4 <= capacidad=4
+  tiempo total 0.15s
+RESULTADO: APROBADO

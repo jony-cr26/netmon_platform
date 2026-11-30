@@ -1,0 +1,27 @@
+{
+  "_comentario": "Zona autoritativa del laboratorio. Cambie 127.0.0.1 por la IP real de cada PC del salón (ipconfig / ip a).",
+  "origin": "escom.lab",
+  "ttl": 60,
+  "soa": {"mname": "ns1.escom.lab", "rname": "admin.escom.lab", "serial": 2026112901,
+          "refresh": 3600, "retry": 600, "expire": 86400, "minimum": 60},
+  "records": [
+    {"name": "escom.lab",              "type": "NS",    "value": "ns1.escom.lab"},
+    {"name": "escom.lab",              "type": "MX",    "value": {"preference": 10, "exchange": "mail.escom.lab"}},
+    {"name": "escom.lab",              "type": "MX",    "value": {"preference": 20, "exchange": "mail2.escom.lab"}},
+    {"name": "ns1.escom.lab",          "type": "A",     "value": "127.0.0.1"},
+    {"name": "mail.escom.lab",         "type": "A",     "value": "127.0.0.1"},
+    {"name": "mail2.escom.lab",        "type": "A",     "value": "127.0.0.1"},
+    {"name": "ftp.escom.lab",          "type": "A",     "value": "127.0.0.1"},
+    {"name": "netmon.escom.lab",       "type": "A",     "value": "127.0.0.1"},
+    {"name": "router-core.escom.lab",  "type": "A",     "value": "127.0.0.1"},
+    {"name": "router-core.escom.lab",  "type": "AAAA",  "value": "fd00:e5c0::1"},
+    {"name": "switch-lab1.escom.lab",  "type": "A",     "value": "127.0.0.1"},
+    {"name": "srv-files.escom.lab",    "type": "A",     "value": "127.0.0.1"},
+    {"name": "srv-files.escom.lab",    "type": "AAAA",  "value": "fd00:e5c0::10"},
+    {"name": "srv-files.escom.lab",    "type": "MX",    "value": {"preference": 5, "exchange": "mail.escom.lab"}},
+    {"name": "pc-01.escom.lab",        "type": "A",     "value": "127.0.0.1"},
+    {"name": "pc-02.escom.lab",        "type": "A",     "value": "127.0.0.1"},
+    {"name": "www.escom.lab",          "type": "CNAME", "value": "netmon.escom.lab"},
+    {"name": "escom.lab",              "type": "TXT",   "value": "Laboratorio de Redes - NetMon"}
+  ]
+}

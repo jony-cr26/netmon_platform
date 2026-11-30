@@ -1,0 +1,13 @@
+==============================================================================
+ESCENARIO 8 - Desconexión inesperada de clientes
+Fecha: 2026-11-29 21:54:04
+==============================================================================
+  (a) cliente envió encabezados incompletos y cerró con RST
+  (b) cliente anunció Content-Length=500, envió 20 bytes y cerró
+  (c) cliente cerró durante una operación de 1.5 s en curso
+  (d) cliente se conectó y cerró sin enviar nada
+  [OK]    5 clientes normales: 685 solicitudes OK, 0 fallas durante las desconexiones
+  [OK]    el servidor sigue atendiendo nuevas conexiones (HTTP 200)
+  desconexiones inesperadas detectadas por el servidor B: 0 -> 3
+  [OK]    el servidor registró las desconexiones sin terminar
+RESULTADO: APROBADO
